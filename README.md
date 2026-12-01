@@ -66,12 +66,12 @@ Galaxy-Morphology-Evolution/
 Trained model checkpoints and dataset tables are hosted on the Hugging Face model repository:  
 👉 [**`Krishna2805/galaxy-morphology-weights`**](https://huggingface.co/Krishna2805/galaxy-morphology-weights)
 
-On first run the app downloads these three files (the only ones hosted there) to `checkpoints/` and the project root via `huggingface_hub`:
+When a page first needs the catalog or a classifier, the app checks for three local files and downloads any missing ones via `huggingface_hub`:
 - **`multimodal_resnet18.pth`** (~45.5 MB): Pretrained PyTorch weights for `MultimodalFusionNet`
 - **`metadata_stats.pth`** (~1.9 KB): Normalization means and standard deviations for tabular spectroscopic metadata
 - **`galaxy_master_dataset.csv`** (~10.2 MB): Full 47,089-galaxy dataset table containing SDSS dr7objid, spectroscopic redshift, morphology classes, and photometric parameters
 
-`multimodal_efficientnet_b0.pth` (~17.8 MB) is also hosted; the app downloads it the first time you pick EfficientNet-B0 in the Live Classifier. Not hosted: the image-only baselines (train them with Step 1 below). Everything else the dashboard shows ships in the repo (`outputs/`, `sample_images/`).
+`multimodal_efficientnet_b0.pth` (~17.8 MB) is also hosted; the app downloads it when you first run a prediction with EfficientNet-B0 in the Live Classifier. Not hosted: the image-only baselines (train them with Step 1 below). Everything else the dashboard shows ships in the repo (`outputs/`, `sample_images/`).
 
 **1-Line Verification Command** (exit code 1 if any file is still missing):
 ```bash
@@ -164,6 +164,6 @@ python evaluate_models.py --redshift-control  # ~1 min
 
 ## 💻 Hardware & System Notes
 
-- **Deterministic Splits**: Dataset partitioning uses stratified 70/15/15 splits with a fixed seed (`random_state=42`) to prevent data leakage across epochs.
+- **Deterministic Splits**: Dataset partitioning uses stratified 70/15/15 splits with a fixed seed (`random_state=42`) so every model uses the same training, validation, and test rows.
 - **Windows Acceleration**: DataLoader `--num-workers 0` is set by default to avoid multiprocessing socket deadlocks on Windows systems.
 - **GPU Acceleration**: CUDA devices are automatically selected if available; runs seamlessly on CPU for inference.
