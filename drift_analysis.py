@@ -46,8 +46,7 @@ from dataset import (
     CLASS_NAMES, CLASS_TO_IDX, get_transforms, MASTER_CSV
 )
 from dataset_multimodal import (
-    MultimodalGalaxyDataset, get_metadata_stats,
-    METADATA_FEATURES, NUM_META_FEATURES
+    MultimodalGalaxyDataset, NUM_META_FEATURES
 )
 from multimodal_model import MultimodalFusionNet
 

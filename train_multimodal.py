@@ -352,7 +352,7 @@ def main():
     print("\n[7/7] Evaluating on test set (using best model)...")
     model.load_state_dict(torch.load(os.path.join(CHECKPOINT_DIR, checkpoint_name),
                                      map_location=device, weights_only=True))
-    test_loss, test_acc, test_preds, test_labels = evaluate(model, test_loader, criterion, device)
+    _, test_acc, test_preds, test_labels = evaluate(model, test_loader, criterion, device)
     test_f1 = f1_score(test_labels, test_preds, average="macro")
 
     print(f"\n  Test Accuracy: {test_acc:.4f}")

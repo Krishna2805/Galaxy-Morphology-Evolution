@@ -15,17 +15,15 @@ Usage:
     train_ds = MultimodalGalaxyDataset(train_df, IMAGE_DIR, stats, transform=get_transforms("train"))
 """
 
-import pandas as pd
 import numpy as np
 import torch
 from torch.utils.data import Dataset
-from torchvision import transforms
 from PIL import Image
 import os
 
 from dataset import (
-    IMAGE_DIR, MASTER_CSV, CLASS_TO_IDX, IMAGENET_MEAN, IMAGENET_STD,
-    get_transforms, create_splits, get_class_weights
+    IMAGE_DIR, CLASS_TO_IDX,
+    get_transforms, create_splits
 )
 
 # The 6 metadata features used by the Metadata MLP
@@ -126,7 +124,7 @@ if __name__ == "__main__":
 
     # Create splits
     print("\n[1] Creating splits...")
-    train_df, val_df, test_df = create_splits()
+    train_df, val_df, _ = create_splits()
 
     # Compute stats from training set
     print("\n[2] Computing metadata stats...")

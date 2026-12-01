@@ -46,7 +46,7 @@ except ImportError:
 # Interactive plotting
 import plotly.graph_objects as go
 
-from dataset import CLASS_NAMES, PROJECT_ROOT, IMAGE_DIR, MASTER_CSV
+from dataset import CLASS_NAMES, PROJECT_ROOT
 
 # === Configuration ===
 CLASS_COLORS = {
@@ -192,7 +192,7 @@ def make_static_scatter(coords_2d, labels_df, sample_idx, title, output_path):
     for spine in ax.spines.values():
         spine.set_edgecolor("#444")
 
-    legend = ax.legend(
+    ax.legend(
         fontsize=11, markerscale=4,
         facecolor="#1a1a2e", edgecolor="#666",
         labelcolor="white"
@@ -256,23 +256,6 @@ def process_backbone(backbone, method, sample_size_override):
 
     output_dir = os.path.join(PROJECT_ROOT, "outputs", f"phase4_{backbone}")
     os.makedirs(output_dir, exist_ok=True)
-
-    # Merge image paths if not in labels CSV (join from master CSV)
-    if "image_path" not in labels_df.columns:
-        try:
-            master = pd.read_csv(MASTER_CSV, usecols=["dr7objid", "image_path"])
-            labels_df = labels_df.merge(master, on="dr7objid", how="left")
-        except Exception:
-            labels_df["image_path"] = None
-
-    # Resolve image paths: master CSV stores bare filenames like "110939.jpg"
-    # We need to prepend the images_gz2/ folder and convert to absolute paths
-    img_dir = IMAGE_DIR
-    if "image_path" in labels_df.columns:
-        labels_df["image_path"] = labels_df["image_path"].apply(
-            lambda p: os.path.join(img_dir, os.path.basename(str(p)))
-            if pd.notna(p) else None
-        )
 
     # ---- UMAP ----
     if method in ("umap", "both") and UMAP_AVAILABLE:
